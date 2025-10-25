@@ -1,27 +1,43 @@
-/* Rellenar un arreglo con n numeros, posteriormente utilizando punteros determinar el menor elemento
-del vector*/
+/* Asignación dinámica de arrglos
+
+new: Reserva  el número de bytes solicitado por la declaración 
+delete: Libera un bloque de bytes reservado con anterioridad*/
+
+/*numeros [10];
+Pedir al usuario n calificaciones y almacenarlas en un arreglo dinamico*/
 #include<iostream>
 #include<conio.h>
+#include<stdlib.h>
 using namespace std;
 
+void pedirNotas();
+int numCalif,*calif;
+void mostrarNotas(); 
+
 int main(){
-int nElementos, numeros[100],*dir_numeros, menor=99999;
 
-cout<<"Digite el numero de elementos: "; cin>>nElementos;
+pedirNotas();
+mostrarNotas();
 
-for(int i=0; i<nElementos;i++){
-    cout<<"Digite un numero["<<i<<"]: "; cin>>numeros[i];
-}
-dir_numeros = numeros;
- for(int i=0; i<nElementos; i++){
-    if(*dir_numeros < menor){
-        menor = *dir_numeros;
-    }
-    dir_numeros++;
- }
- cout<<"\n El menor elemento es: "<<menor<<endl;
-
+delete [] calif; //Liberando espacio en bytes utilizados anteriormente
 
 getch();
 return 0;
+}
+void pedirNotas(){
+    cout<<"Digite el numero de calificaciones: ";
+    cin>>numCalif; 
+
+    calif=new int [numCalif]; //Crear arreglo
+
+    for(int i=0; i<numCalif;i++){
+        cout<<"Ingrese una nota: ";
+        cin>>calif[i];
+    }
+}
+void mostrarNotas(){
+    cout<<"\n\nMostrando notas del usuario:\n"; 
+    for(int i=0;i<numCalif;i++){
+cout<<calif[i]<<endl;
+    }
 }

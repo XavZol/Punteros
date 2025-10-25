@@ -1,24 +1,31 @@
-/* Comprobar si un numero es par o impar, y señalar la posicion de memoria donde 
-se esta guardando el numero . Con punteros*/
+/*Determina si un numero es primo o no; con punteros y además indicar en que posición de memoria 
+se guarda el número*/
 
 #include<iostream>
 #include<conio.h>
 using namespace std;
 
 int main(){
-     int numero, *dir_numero;
-cout<<"Digite un numero: "; cin>>numero;
+    int numero, *dir_numero, cont;
+    cout<<"Digite un numero: "; cin>>numero;
 
-dir_numero = &numero; 
+    dir_numero = &numero; 
 
-if(*dir_numero%2==0){
-    cout<<"El numero: "<<*dir_numero<<" es par "<<endl;
-    cout<<"Posicion: "<<dir_numero<<endl; 
-}else{
-    cout<<"El numero: "<<*dir_numero<<" es impar "<<endl;
-    cout<<"Posicion: "<<dir_numero<<endl;
-}
+    for( int i = 1; i<*dir_numero;i++){
 
+        if(*dir_numero%i==0){
+            cont ++;
+        }
+    }
+    if(cont>200){
+        cout<<"El numero "<<*dir_numero<<" No es primo "<<endl;
+        cout<<"Posicion "<<dir_numero<<endl;
+    }
+    else{
+        cout<<"El numero "<<*dir_numero<<" Es primo "<<endl;
+        cout<<"Posicion "<<dir_numero<<endl;
+        
+    }
 getch();
 return 0;
 }

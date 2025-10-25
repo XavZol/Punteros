@@ -1,18 +1,20 @@
-/* Correspondencia entre arrays y punteros*/
+/* Rellenar un array de 20 numeros, posteriormente utilizando punteros indicar cuales son numeros pares y su posiciond e memoria */
 #include<iostream>
 #include<conio.h>
 using namespace std;
-
 int main(){
-int numeros[] = {1,2,3,4,5};
-int *dir_numeros;
-
-dir_numeros = numeros;
-for(int i=0; i<5; i++){
-    cout<<"Elemento del vector ["<<i<<"]: "<<*dir_numeros++<<endl; 
+int numeros[10], *dir_numeros;
+for(int i=0;i<10;i++){
+    cout<<"Digite un numero["<<i<<"]: ";
+    cin>>numeros[i];
 }
-for(int i=0; i<5; i++){
-cout<<"Posicion de memoria "<<numeros[i]<<" es: "<<dir_numeros++<<endl;
+dir_numeros = numeros;
+for(int i=0; i<10; i++){
+    if(*dir_numeros%2==0){
+        cout<<"El numero: "<<*dir_numeros<<" es par "<<endl;
+        cout<<"Posicion: "<<dir_numeros<<endl;
+    }
+    dir_numeros++;
 }
 getch();
 return 0;

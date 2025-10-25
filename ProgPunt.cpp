@@ -1,21 +1,27 @@
-/* Rellenar un array de 20 numeros, posteriormente utilizando punteros indicar cuales son numeros pares y su posiciond e memoria */
+/* Rellenar un arreglo con n numeros, posteriormente utilizando punteros determinar el menor elemento
+del vector*/
 #include<iostream>
 #include<conio.h>
 using namespace std;
+
 int main(){
-int numeros[10], *dir_numeros;
-for(int i=0;i<10;i++){
-    cout<<"Digite un numero["<<i<<"]: ";
-    cin>>numeros[i];
+int nElementos, numeros[100],*dir_numeros, menor=99999;
+
+cout<<"Digite el numero de elementos: "; cin>>nElementos;
+
+for(int i=0; i<nElementos;i++){
+    cout<<"Digite un numero["<<i<<"]: "; cin>>numeros[i];
 }
 dir_numeros = numeros;
-for(int i=0; i<10; i++){
-    if(*dir_numeros%2==0){
-        cout<<"El numero: "<<*dir_numeros<<" es par "<<endl;
-        cout<<"Posicion: "<<dir_numeros<<endl;
+ for(int i=0; i<nElementos; i++){
+    if(*dir_numeros < menor){
+        menor = *dir_numeros;
     }
     dir_numeros++;
-}
+ }
+ cout<<"\n El menor elemento es: "<<menor<<endl;
+
+
 getch();
 return 0;
 }

@@ -1,20 +1,24 @@
-/* Declaracion de punteros 
-&n = la direccion de n
-*n = la variable cuya direccion esta almacenada n*/
+/* Comprobar si un numero es par o impar, y señalar la posicion de memoria donde 
+se esta guardando el numero . Con punteros*/
+
 #include<iostream>
 #include<conio.h>
 using namespace std;
 
 int main(){
+     int numero, *dir_numero;
+cout<<"Digite un numero: "; cin>>numero;
 
-int num,*dir_num;
+dir_numero = &numero; 
 
-num = 20;
-dir_num = &num; 
-
-cout<<"Numero:"<<*dir_num<<endl;
-cout<<"Direccion de memoria: "<<dir_num<<endl;
+if(*dir_numero%2==0){
+    cout<<"El numero: "<<*dir_numero<<" es par "<<endl;
+    cout<<"Posicion: "<<dir_numero<<endl; 
+}else{
+    cout<<"El numero: "<<*dir_numero<<" es impar "<<endl;
+    cout<<"Posicion: "<<dir_numero<<endl;
+}
 
 getch();
 return 0;
-} 
+}

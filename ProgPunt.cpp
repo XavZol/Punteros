@@ -1,43 +1,33 @@
-/* Asignación dinámica de arrglos
+/* Transmision de Direcciones 
 
-new: Reserva  el número de bytes solicitado por la declaración 
-delete: Libera un bloque de bytes reservado con anterioridad*/
-
-/*numeros [10];
-Pedir al usuario n calificaciones y almacenarlas en un arreglo dinamico*/
+Intercambiar el valor de 2 variables*/
 #include<iostream>
 #include<conio.h>
-#include<stdlib.h>
 using namespace std;
 
-void pedirNotas();
-int numCalif,*calif;
-void mostrarNotas(); 
+void intercambio(float *, float *);
 
 int main(){
 
-pedirNotas();
-mostrarNotas();
+    float num1 = 20.8, num2= 6.45;
+cout<<"\nLos numeros del intercambio son: \n"<<endl;
+    cout<<"Primer numero: "<<num1<<endl;
+    cout<<"Segundo numero: "<<num2<<endl;
 
-delete [] calif; //Liberando espacio en bytes utilizados anteriormente
+    intercambio(&num1, &num2); //Llamada a la funcion de intercambio
+
+    cout<<"\n\nDespues del intercambio: \n"<<endl; 
+    cout<<"El nuevo valor del primero numero es: "<<num1<<endl;
+    cout<<"El nuevo valor del segundo numero es: "<<num2;
 
 getch();
 return 0;
 }
-void pedirNotas(){
-    cout<<"Digite el numero de calificaciones: ";
-    cin>>numCalif; 
 
-    calif=new int [numCalif]; //Crear arreglo
-
-    for(int i=0; i<numCalif;i++){
-        cout<<"Ingrese una nota: ";
-        cin>>calif[i];
-    }
-}
-void mostrarNotas(){
-    cout<<"\n\nMostrando notas del usuario:\n"; 
-    for(int i=0;i<numCalif;i++){
-cout<<calif[i]<<endl;
-    }
+void intercambio(float *dirn1, float *dirn2){
+    float aux;
+    //intercambiar los valores de punteros 
+aux = *dirn1;
+*dirn1 = *dirn2;
+*dirn2 = aux;
 }

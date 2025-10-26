@@ -1,53 +1,53 @@
-/* Pedir al usuario n numeros, almacenrlos en un arreglo dinámico posteriormente ordenar los números
-en un orden ascendente y mostrarlos en pantallla 
-Nota: utilizar cualquier método de ordenamiento*/
+/* Hacer una funcion para almacenar n numeros en un arreglo dinamico, posteriormente en otra función 
+buscar un número en particular 
+Nota: puede utilizar cualquier método de búsqueda secuencial o binaria.*/
 #include<iostream>
 #include<conio.h>
-#include<stdlib.h>
+#include<stdlib.h> //new y delete 
 using namespace std;
+
 void pedirDatos();
-void ordenarArreglo(int *, int);
-void mostrarArreglo(int *, int);
-//prototipo de funcion 
-int nElementos, *elemento; 
+void buscarElemento(int *,int);
+int nElementos, *elemento;
+
 int main(){
 
-pedirDatos();
-ordenarArreglo(elemento,nElementos);
-mostrarArreglo(elemento,nElementos);
-
-delete[] elemento; //Liberar la memoria utilizada para el arreglo
+    pedirDatos();
+    buscarElemento(elemento,nElementos);//Llamando a la funcion para buscar un elemento del arreglo
+    delete[] elemento; //liberamos la memoria del elemento
 
 getch();
 return 0;
 }
 void pedirDatos(){
-    cout<<"Digite el numero de elementos del Arreglo: ";
+    cout<<"Digite el numero de elementos del arreglo: ";
     cin>>nElementos;
 
-    elemento= new int[nElementos];
+    elemento = new int[nElementos];
 
-    for(int i=9;i<nElementos;i++){
+    for(int i=0; i<nElementos; i++){
         cout<<"Digite un numero["<<i<<"]: ";
         cin>>*(elemento+i);
     }
 }
-void ordenarArreglo(int *elemento, int nElementos){
-    int aux;
-    //Ordenar el arreglo con el método burbuja
-    for(int i=0<i<nElementos;i++){
-        for(int j=0;j<nElementos-1;j++){
-            if(*(elemento+j) > *(elemento+j+1)){//elemento[j]>elemento[j+1]
-                aux= *(elemento+j);
-                *(elemento+j) = *(elmento+j+1);
-                *(elemento+j+1) = aux;
-            }
+void buscarElemento(int *elemento, int nElementos){
+
+    int dato, i;
+    bool band = false;
+    cout<<"\n\nDigite un numero a buscar: ";
+	cin>>dato;
+	
+    i=0;
+    while((i<nElementos)&&(band == false)){
+        if(*(elemento+i) == dato){
+            band = true;
         }
+        i++;
+    }	
+    if(band == false){
+        cout<<"El numero "<<dato<<" No existe en el arreglo: "<<endl;
     }
-}
-void mostrarArreglo(int *elemento, int nElemento){
-    cout<<"\n\nMostrando arreglo ordenado: "<<endl;
-    for(int i=0; i<nElemento;i++){
-        cout<<*(elemento+i); //elemento[i]
+    else{ 
+        cout<<"El numero "<<dato<<" Si existe en el arreglo, Posicion: "<<i-1<<endl;
     }
 }

@@ -1,50 +1,48 @@
-/* Hacer un estructura llamada alumno, en la cual se tendrán los siguientes campos: Nombre, Edad
-Promedio, pedir datos al usuario para 3 alumnos, comprobar cual de los 3 tiene el mejor promedio 
-y posteriormente imprimir datos del alumno. usando punteros a estructura  */
+/* Defina una estructura que indique el tiempo empleado por un ciclista en recorrer una etapa. La estructura debe tener tres campos: horas, minutos
+y segundo. escriba un programa que dado 3etapas calcule el tiempo total empleado en correr todas las etapas. Usar punteros*/
 #include<iostream>
 #include<conio.h>
 using namespace std;
-
-struct Alumno{
-    char nombre[30];
-    int edad; 
-    float promedio;
-}alumno[3], *punt_alumno = alumno;
+struct Etapa{
+    int horas,min,seg;
+}etapas[3], *punt_etapa = etapas;
 
 void pedirDatos();
-void calcularPromedio(Alumno *);
+void CalcularTiempo(Etapa *);
+
 int main(){
     pedirDatos();
-    calcularPromedio(punt_alumno);
+    CalcularTiempo(punt_etapa);
 
 getch();
 return 0;
 }
 void pedirDatos(){
+    cout<<"Digite los tiempos empleados: \n";
     for(int i=0;i<3;i++){
-    	fflush(stdin);
-        cout<<"Digite su nombre: ";
-        cin.getline((punt_alumno+i)->nombre,30,'\n');
-        cout<<"Digite su edad: ";
-        cin>>(punt_alumno+i)->edad;
-        cout<<"Digite el promedio: ";
-        cin>>(punt_alumno+i)->promedio;
+        cout<<"Horas: "; cin>>(punt_etapa+i)->horas;
+        cout<<"Minutos: "; cin>>(punt_etapa+i)->min;
+        cout<<"Segundos: "; cin>>(punt_etapa+i)->seg;
         cout<<"\n";
     }
 }
-void calcularPromedio(Alumno *punt_alumno){
-    float mayor = 0.0;
-    int pos=0;
-
+void CalcularTiempo(Etapa *punt_etapa){
+    int horasT=0, minT=0, segT=0;
     for(int i=0;i<3;i++){
-        if((punt_alumno+i)->promedio > mayor){ //punt_alumno[i].promedio
-            mayor = (punt_alumno)->promedio; //Comprobar el mayor promedio
-            pos = i; //guardar la posicion del mayor elemento
+        horasT += (punt_etapa+i)->horas;
+        minT += (punt_etapa+i)->min;
+        if(minT >= 60){
+            minT -= 60; 
+            horasT++;
+        }
+        segT += (punt_etapa+i)->seg;
+        if(segT >= 60){
+            segT -= 60;
+            minT++;
         }
     }
-    //Imprimir los datos del mayor promedio
-    cout<<"\nEl alumno con el mejor promedio es: \n";
-    cout<<"Nombre: "<<(punt_alumno+pos)->nombre<<endl;
-    cout<<"Edad: "<<(punt_alumno+pos)->edad<<endl;
-    cout<<"Promedio: "<<(punt_alumno+pos)->promedio<<endl;
+    cout<<"\nMostrando el tiempo total: \n";
+    cout<<"Horas: "<<horasT<<endl;
+    cout<<"Minutos: "<<minT<<endl;
+    cout<<"Segundos: "<<segT<<endl;
 }

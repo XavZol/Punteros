@@ -1,58 +1,31 @@
-/* Realice un programa que lea una matriz dinámica NxM y cree una matriz traspuesta 
-La matriz traspuesta es aquella en la que la columna i era la fila i de la matriz original*/
+/*Punteros a Estructuras  */
 #include<iostream>
 #include<conio.h>
 #include<stdlib.h>
 using namespace std;
+
+struct Persona{
+    char nombre[30];
+    int edad;
+}persona, *puntero_persona = &persona;
+
 void pedirDatos();
-void mostrarMatriz(int **,int,int);
-int **puntero_matriz,nFilas,nCol;
+void mostrarDatos(Persona *);
 
 int main(){
     pedirDatos();
-    mostrarMatriz(puntero_matriz,nFilas,nCol);
-
-    //liberando memoria de la matriz
-    for(int i=0;i<nFilas;i++){
-        delete[] puntero_matriz[i];
-    }
-    delete[] puntero_matriz;
+    mostrarDatos(puntero_persona);
 
 getch();
 return 0;
 }
 void pedirDatos(){
-    cout<<"Digite el numero de Filas: ";
-    cin>>nFilas;
-    cout<<"Digite el numero de Columnas: ";
-    cin>>nCol;
-
-    puntero_matriz = new int*[nFilas]; 
-    for(int i=0;i<nFilas;i++){
-        puntero_matriz[i] = new int[nCol];
-    }
-
-    for(int i=0;i<nFilas;i++){
-        for(int j=0;j<nCol;j++){
-            cout<<"Digite un numero["<<i<<"]["<<"]: ";
-            cin>>*(*(puntero_matriz+i)+j);
-        }
-    }
+    cout<<"Digite su nombre: ";
+    cin.getline(puntero_persona->nombre,30,'\n');
+    cout<<"Digite su edad: ";
+    cin>>puntero_persona->edad;
 }
-void mostrarMatriz(int **puntero_matriz,int nFilas,int nCol){
-
-    cout<<"\nImprimiendo la Matriz Original: \n";
-    for(int i=0;i<nFilas;i++){
-        for(int j=0;j<nCol;j++){
-            cout<<*(*(puntero_matriz+i)+j);
-        }
-        cout<<"\n";
-    }
-    cout<<"\nImprimiendo la Matriz Traspuesta: \n";
-    for(int i=0;i<nFilas;i++){
-        for(int j=0;j<nCol;j++){
-            cout<<*(*(puntero_matriz+j)+i);
-        }
-        cout<<"\n";
-        }
+void mostrarDatos(Persona *puntero_persona){
+    cout<<"\nSu nombre es: "<<puntero_persona->nombre<<endl;
+    cout<<"\nSu edad es: "<<puntero_persona->edad<<endl;
 }

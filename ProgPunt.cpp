@@ -1,29 +1,22 @@
-/*Realice un programa que calcule la suma de dos matrices dinámicas */
+/* Realice un programa que lea una matriz dinámica NxM y cree una matriz traspuesta 
+La matriz traspuesta es aquella en la que la columna i era la fila i de la matriz original*/
 #include<iostream>
 #include<conio.h>
 #include<stdlib.h>
 using namespace std;
 void pedirDatos();
-void sumarMatrices(int **, int **,int,int);
 void mostrarMatriz(int **,int,int);
-int **punteros_matriz1, **punteros_matriz2;
-int nFilas, nCol;
+int **puntero_matriz,nFilas,nCol;
 
 int main(){
     pedirDatos();
-    sumarMatrices(punteros_matriz1,punteros_matriz2,nFilas,nCol);
-    mostrarMatriz(punteros_matriz1,nFilas,nCol);
+    mostrarMatriz(puntero_matriz,nFilas,nCol);
 
-    //liberar la memoria utilizada matriz 2
+    //liberando memoria de la matriz
     for(int i=0;i<nFilas;i++){
-        delete[] punteros_matriz2[i];
+        delete[] puntero_matriz[i];
     }
-    delete[] punteros_matriz2;
-    //liberando la memoria utilizada matriz 1
-    for(int i=0;i<nFilas;i++){
-        delete[] punteros_matriz1[i];
-    }
-    delete[] punteros_matriz1;
+    delete[] puntero_matriz;
 
 getch();
 return 0;
@@ -33,46 +26,33 @@ void pedirDatos(){
     cin>>nFilas;
     cout<<"Digite el numero de Columnas: ";
     cin>>nCol;
-    //reservando mamoria para la primera matriz
-    punteros_matriz1 = new int*[nFilas]; //almacenar memoria  tipo puntero para las filas 
+
+    puntero_matriz = new int*[nFilas]; 
     for(int i=0;i<nFilas;i++){
-        punteros_matriz1[i] = new int[nCol]; //Reservar la memoria para las columnas.
+        puntero_matriz[i] = new int[nCol];
     }
 
-    cout<<"\n\nDigite los elementos de le Primera matriz: \n";
     for(int i=0;i<nFilas;i++){
         for(int j=0;j<nCol;j++){
-            cout<<"Digite un numero[ "<<i<<"]["<<j<<"]: ";
-            cin>>*(*(punteros_matriz1+i)+j);  //puntero_matriz1[i][j]
-        }
-    }
-     //reservando mamoria para la segunda matriz
-    punteros_matriz2 = new int*[nFilas]; //almacenar memoria  tipo puntero para las filas 
-    for(int i=0;i<nFilas;i++){
-        punteros_matriz2[i] = new int[nCol]; //Reservar la memoria para las columnas.
-    }
-
-    cout<<"\n\nDigite los elementos de le Segunda matriz: \n";
-    for(int i=0;i<nFilas;i++){
-        for(int j=0;j<nCol;j++){
-            cout<<"Digite un numero[ "<<i<<"]["<<j<<"]: ";
-            cin>>*(*(punteros_matriz2+i)+j);  //puntero_matriz2[i][j]
+            cout<<"Digite un numero["<<i<<"]["<<"]: ";
+            cin>>*(*(puntero_matriz+i)+j);
         }
     }
 }
-void sumarMatrices(int **punteros_matriz1, int **punteros_matriz2,int nFilas,int nCol){
+void mostrarMatriz(int **puntero_matriz,int nFilas,int nCol){
+
+    cout<<"\nImprimiendo la Matriz Original: \n";
     for(int i=0;i<nFilas;i++){
         for(int j=0;j<nCol;j++){
-            *(*(punteros_matriz1+i)+j) += *(*(punteros_matriz2+i)+j);
-        }
-    }
-}
-void mostrarMatriz(int **punteros_matriz1,int nFilas, int nCol){
-    cout<<"\nLa Suma de las 2 Matrices es: \n";
-    for(int i=0;i<nFilas;i++){
-        for(int j=0;j<nCol;j++){
-            cout<<*(*(punteros_matriz1+i)+j)<<" ";//punteros_matriz1[i][j]
+            cout<<*(*(puntero_matriz+i)+j);
         }
         cout<<"\n";
     }
+    cout<<"\nImprimiendo la Matriz Traspuesta: \n";
+    for(int i=0;i<nFilas;i++){
+        for(int j=0;j<nCol;j++){
+            cout<<*(*(puntero_matriz+j)+i);
+        }
+        cout<<"\n";
+        }
 }

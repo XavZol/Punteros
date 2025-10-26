@@ -1,28 +1,53 @@
-/*Realiza un programa que defina dos vectores de carácteres y despues almacene el contenido de ambos vectores en un nuevo
-vector, situando en primer lugar los elementos del primeri vector seguido por los elementos del segundo vector: Muestre el contenido del nuevo
-vector en la salida estándar */
+/* Matrices dinámicas 
+Rellenar una matriz de NxM y mostrar su contenido*/
 
 #include<iostream>
 #include<conio.h>
+#include<stdlib.h>
 using namespace std;
-
+void pedirDatos();
+void mostrarMatriz(int **,int, int);
+//prototipo de funcion
+int **puntero_matriz,nFilas,nCol; 
 int main(){
-    char letras1[] = {'a','b','c','d','e'};
-    char letras2[] = {'f','g','h','i','j'};
-    char letras3[10];
-    //copiando elementos de letras1 a letras3
-    for(int i=0; i<5; i++){
-        letras3[i] = letras1[i];
-    }
-    //copiando elementos de letras2 a letras3
-    for(int i=5; i<10;i++){
-        letras3[i] = letras2[i-5];
-    }
-    //Mostrando el vector
-    for(int i=0; i<10; i++){
-        cout<<letras3[i]<<endl;
-    }
+
+  pedirDatos();
+  mostrarMatriz(puntero_matriz,nFilas,nCol);
+//Liberar la memoria utilizada en la matriz.
+  for(int i=0;i<nFilas;i++){ //liberando el numero de columnas.
+    delete[] puntero_matriz[i];
+  }
+
+  delete[] puntero_matriz; //liberando el nummero de filas.
 
 getch();
 return 0;
+}
+void pedirDatos(){
+cout<<"Digite el numero de filas: "; 
+cin>>nFilas;
+cout<<"Digite el numero de columnas: ";
+cin>>nCol;
+
+ puntero_matriz = new int *[nFilas]; // Reservando memoria para las filas 
+for(int i=0;i<nFilas;i++){
+    puntero_matriz[i] = new int[nCol]; //Reservando memoria para las columnas
+}
+  cout<<"\n\nDigitando elementos de la matriz: \n";
+  for(int i=0;i<nFilas;i++){
+    for(int j=0;j<nCol;j++){
+        cout<<"Digite un numero["<<i<<"]["<<j<<"]: ";
+        cin>>*(*(puntero_matriz+i)+j);//puntero_matriz[i][j]
+    }
+  }
+}
+void mostrarMatriz(int **puntero_matriz, int nFilas, int nCol){
+    cout<<"\n\nImprimiendo Matriz:\n";
+    for(int i=0;i<nFilas;i++){
+        for(int j=0;j<nCol;j++){
+            cout<<*(*(puntero_matriz+i)+j)<<" "; //puntero_matriz[i][j]
+        }
+        cout<<"\n";
+    }
+
 }
